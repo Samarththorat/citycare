@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Report a civic issue in your neighborhood on CityCare with photo proof, location, and incident date." />
+  <title>Report an Issue | CityCare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom cc-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 cc-brand" href="index.html">
+          <span class="cc-brand-icon d-inline-flex align-items-center justify-content-center">
+            <i class="bi bi-buildings-fill" aria-hidden="true"></i>
+          </span>
+          <span class="cc-brand-text">City<span class="text-primary-blue">Care</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="community.html">Community Issues</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="report-issue.html">Report an Issue</a></li>
+            <li class="nav-item"><a class="nav-link" href="track-issue.html">Track Complaint</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
+            <a href="login.html" class="btn btn-outline-primary cc-btn-outline px-3">Login</a>
+            <a href="register.html" class="btn btn-primary cc-btn-primary px-3">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="cc-page-header">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <span class="cc-section-eyebrow">Citizen Reporting</span>
+            <h1 class="cc-page-title mt-2 mb-2">Report a Civic Issue</h1>
+            <p class="cc-page-subtitle mb-0">
+              Provide accurate details and a clear photo so municipal authorities can review and resolve the issue quickly.
+            </p>
+          </div>
+          <a href="complaints.html" class="btn btn-outline-primary cc-btn-outline align-self-start align-self-md-center">
+            <i class="bi bi-journal-text me-1" aria-hidden="true"></i>View My Complaints
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report Form Section -->
+    <section class="cc-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <div class="cc-panel-card p-4 p-md-5">
+              <div id="reportAlert" aria-live="polite"></div>
+
+              <form id="reportIssueForm" novalidate>
+                <!-- Issue Title -->
+                <div class="mb-3 cc-field-group">
+                  <label for="issueTitle" class="form-label cc-form-label">
+                    Issue Title <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="issueTitle"
+                    maxlength="120"
+                    placeholder="e.g., Deep Pothole Near Oakridge Crosswalk"
+                    required
+                  />
+                  <div class="invalid-feedback">Please enter a clear issue title (5–120 characters).</div>
+                </div>
+
+                <!-- Category & Incident Date -->
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6 cc-field-group">
+                    <label for="issueCategory" class="form-label cc-form-label">
+                      Category <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select" id="issueCategory" required>
+                      <option value="">Select a category...</option>
+                      <option value="Road">Road</option>
+                      <option value="Garbage">Garbage</option>
+                      <option value="Water">Water</option>
+                      <option value="Streetlight">Streetlight</option>
+                      <option value="Drainage">Drainage</option>
+                      <option value="Public Safety">Public Safety</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div class="invalid-feedback">Please select an issue category.</div>
+                  </div>
+
+                  <div class="col-md-6 cc-field-group">
+                    <label for="incidentDate" class="form-label cc-form-label">
+                      Incident Date <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="incidentDate"
+                      required
+                    />
+                    <div class="invalid-feedback">Please select a valid incident date (not in the future).</div>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3 cc-field-group">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="issueDescription" class="form-label cc-form-label">
+                      Description <span class="text-danger">*</span>
+                    </label>
+                    <span class="small text-secondary" id="descriptionCounter">0 / 600</span>
+                  </div>
+                  <textarea
+                    class="form-control"
+                    id="issueDescription"
+                    rows="4"
+                    maxlength="600"
+                    placeholder="Describe the problem, severity, and any nearby landmarks..."
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">Please describe the issue (at least 15 characters).</div>
+                </div>
+
+                <!-- City & Locality with Smart Suggestions -->
+                <div class="row g-3 mb-2">
+                  <div class="col-md-6 cc-field-group">
+                    <label for="issueCity" class="form-label cc-form-label">
+                      City <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="issueCity"
+                      list="ccCityOptions"
+                      placeholder="Select or type city (e.g., Metro City)"
+                      required
+                    />
+                    <datalist id="ccCityOptions">
+                      <option value="Metro City"></option>
+                      <option value="Greenfield"></option>
+                      <option value="Riverdale"></option>
+                      <option value="Oakridge"></option>
+                    </datalist>
+                    <div class="invalid-feedback">Please enter the city name.</div>
+                  </div>
+
+                  <div class="col-md-6 cc-field-group">
+                    <label for="issueLocality" class="form-label cc-form-label">
+                      Locality / Ward <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="issueLocality"
+                      list="ccLocalityOptions"
+                      placeholder="Select or type locality (e.g., Maple Grove Sector 7)"
+                      required
+                    />
+                    <datalist id="ccLocalityOptions">
+                      <option value="Oakridge Ave &amp; 4th St"></option>
+                      <option value="Central Plaza Market"></option>
+                      <option value="Maple Grove Sector 7"></option>
+                      <option value="Lakeside Boulevard"></option>
+                      <option value="Cedar Park Junction"></option>
+                      <option value="East School Zone"></option>
+                    </datalist>
+                    <div class="invalid-feedback">Please enter the locality or neighborhood.</div>
+                  </div>
+                </div>
+
+                <!-- Quick Location Presets -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="small text-secondary">Quick zones:</span>
+                  <button type="button" class="btn btn-sm btn-outline-secondary cc-loc-chip" data-preset-city="Metro City" data-preset-locality="Central Plaza Market">Central Plaza</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary cc-loc-chip" data-preset-city="Metro City" data-preset-locality="Maple Grove Sector 7">Maple Grove</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary cc-loc-chip" data-preset-city="Metro City" data-preset-locality="Lakeside Boulevard">Lakeside Blvd</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary cc-loc-chip" data-preset-city="Greenfield" data-preset-locality="Cedar Park Junction">Cedar Park</button>
+                </div>
+
+                <div class="mb-4 cc-field-group">
+                  <label for="issueWard" class="form-label cc-form-label">Ward <span class="text-danger">*</span></label>
+                  <select class="form-select" id="issueWard" required>
+                    <option value="">Select a ward...</option>
+                  </select>
+                  <div class="form-text text-secondary">Ward boundaries are demonstration data and not official municipal boundaries.</div>
+                  <div class="invalid-feedback">Please select a valid ward.</div>
+                </div>
+
+                <div class="mb-4 cc-field-group">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <label class="form-label cc-form-label mb-0">Pin Issue Location <span class="text-danger">*</span></label>
+                    <button type="button" class="btn btn-sm btn-outline-primary cc-btn-outline" id="useMyLocationBtn">
+                      <i class="bi bi-crosshair me-1" aria-hidden="true"></i>Use my location
+                    </button>
+                  </div>
+                  <div id="reportIssueMap" class="cc-leaflet-map" aria-label="Interactive complaint location map"></div>
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+                    <span class="small text-secondary" id="selectedCoordinates">No location selected</span>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none d-none" id="clearLocationBtn">Clear pin</button>
+                  </div>
+                  <div class="small text-danger d-none" id="mapLocationError">Please select the issue location on the map.</div>
+                </div>
+
+                <!-- Complete Address -->
+                <div class="mb-4 cc-field-group">
+                  <label for="issueAddress" class="form-label cc-form-label">
+                    Complete Street Address <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="issueAddress"
+                    placeholder="e.g., Opposite House No. 24, Main Market Lane"
+                    required
+                  />
+                  <div class="form-text text-secondary">
+                    <i class="bi bi-lock-fill text-secondary-green me-1" aria-hidden="true"></i>
+                    Your complete street address is kept private and is not exposed on the public Community page.
+                  </div>
+                  <div class="invalid-feedback">Please provide the complete address or landmark.</div>
+                </div>
+
+                <!-- Image Upload with Preview -->
+                <div class="mb-4 cc-field-group">
+                  <label for="issueImage" class="form-label cc-form-label">
+                    Upload Issue Photo <span class="text-danger">*</span>
+                  </label>
+                  <div class="cc-upload-box" id="uploadDropzone">
+                    <i class="bi bi-cloud-arrow-up fs-2 text-primary-blue d-block mb-2" aria-hidden="true"></i>
+                    <p class="mb-2 fw-medium text-dark">Choose a clear photo of the issue</p>
+                    <p class="small text-secondary mb-3">JPG, PNG, WEBP up to 5 MB &bull; Automatically compressed before saving</p>
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="issueImage"
+                      accept="image/jpeg,image/png,image/webp"
+                      required
+                    />
+                    <div class="invalid-feedback text-start mt-2">
+                      Please upload a valid JPG, PNG, or WEBP image (max 5 MB).
+                    </div>
+                  </div>
+
+                  <!-- Image Preview Container -->
+                  <div id="imagePreviewWrap" class="cc-image-preview-wrap mt-3 d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="small fw-semibold text-dark" id="imageFileMeta">Selected image</span>
+                      <button type="button" class="btn btn-sm btn-outline-danger" id="removeImageBtn">
+                        <i class="bi bi-trash me-1" aria-hidden="true"></i>Remove
+                      </button>
+                    </div>
+                    <img id="imagePreview" src="#" alt="Uploaded issue preview" class="cc-image-preview" />
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex flex-wrap gap-3 pt-2">
+                  <button type="submit" class="btn btn-primary cc-btn-primary btn-lg px-4" id="submitReportBtn">
+                    <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Submit Complaint
+                  </button>
+                  <button type="reset" class="btn btn-outline-secondary px-4" id="resetReportBtn">
+                    Reset Form
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Helpful Sidebar Guidelines -->
+          <div class="col-12 col-lg-4">
+            <div class="cc-panel-card p-4 mb-4">
+              <h2 class="h5 fw-bold mb-3">
+                <i class="bi bi-lightbulb-fill text-primary-blue me-2" aria-hidden="true"></i>Reporting Tips
+              </h2>
+              <ul class="list-unstyled text-secondary small mb-0 d-flex flex-column gap-3">
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-secondary-green flex-shrink-0 mt-1" aria-hidden="true"></i>
+                  <span>Use a specific title mentioning the exact problem and area.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-secondary-green flex-shrink-0 mt-1" aria-hidden="true"></i>
+                  <span>Upload a bright, unobstructed photo showing the issue clearly.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-secondary-green flex-shrink-0 mt-1" aria-hidden="true"></i>
+                  <span>Every submission receives a unique Complaint ID starting in <strong>Pending</strong> status.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cc-panel-card p-4">
+              <h2 class="h5 fw-bold mb-2">
+                <i class="bi bi-shield-lock-fill text-secondary-green me-2" aria-hidden="true"></i>Privacy Notice
+              </h2>
+              <p class="small text-secondary mb-0">
+                Only your issue title, category, city, locality, photo, and status appear on the public Community feed. Your email, mobile number, and full street address are never exposed publicly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal fade" id="reportConfirmModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="reportConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-body text-center p-4 p-md-5">
+          <div class="cc-confirm-badge mx-auto mb-3">
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+          </div>
+          <h2 class="h4 fw-bold mb-2" id="reportConfirmModalLabel">Complaint Submitted!</h2>
+          <p class="text-secondary small mb-3">
+            Your report has been logged and assigned the Complaint ID below for live tracking.
+          </p>
+          <div class="bg-light border rounded-3 py-2 px-3 mb-3">
+            <div class="small text-secondary">Generated Complaint ID</div>
+            <div class="h5 fw-bold text-primary-blue mb-0" id="confirmComplaintId">#CC-2026-0000</div>
+          </div>
+          <p class="small text-secondary mb-4" id="confirmComplaintSummary"></p>
+          <div class="d-grid gap-2">
+            <a href="complaints.html" class="btn btn-primary cc-btn-primary" id="confirmGoComplaintsBtn">
+              <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Go to My Complaints
+            </a>
+            <a href="track-issue.html" class="btn btn-outline-primary cc-btn-outline" id="confirmTrackBtn">
+              <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Track This Issue
+            </a>
+            <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none" id="confirmReportAnotherBtn">
+              Submit Another Issue
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Possible Duplicate Complaint Modal -->
+  <div class="modal fade" id="duplicateComplaintModal" tabindex="-1" aria-labelledby="duplicateComplaintModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h5 fw-bold" id="duplicateComplaintModalLabel">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-2" aria-hidden="true"></i>Possible Duplicate Complaint
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="duplicateComplaintModalBody"></div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-outline-primary cc-btn-outline" id="viewDuplicateBtn">
+            <i class="bi bi-eye me-1" aria-hidden="true"></i>View Existing Complaint
+          </button>
+          <button type="button" class="btn btn-primary cc-btn-primary" id="continueDuplicateBtn">
+            Continue With New Complaint
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="cc-footer pt-4 pb-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 cc-footer-bottom">
+        <p class="mb-0">&copy; 2026 CityCare Smart City Platform. All rights reserved.</p>
+        <p class="mb-0">"Your City, Your Voice, Our Responsibility."</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

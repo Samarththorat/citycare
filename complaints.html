@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View, filter, track, and manage your submitted civic complaints on CityCare." />
+  <title>My Complaints | CityCare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom cc-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 cc-brand" href="index.html">
+          <span class="cc-brand-icon d-inline-flex align-items-center justify-content-center">
+            <i class="bi bi-buildings-fill" aria-hidden="true"></i>
+          </span>
+          <span class="cc-brand-text">City<span class="text-primary-blue">Care</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="community.html">Community Issues</a></li>
+            <li class="nav-item"><a class="nav-link" href="report-issue.html">Report an Issue</a></li>
+            <li class="nav-item"><a class="nav-link" href="track-issue.html">Track Complaint</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
+            <a href="login.html" class="btn btn-outline-primary cc-btn-outline px-3">Login</a>
+            <a href="register.html" class="btn btn-primary cc-btn-primary px-3">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="cc-page-header">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <span class="cc-section-eyebrow">Citizen Dashboard</span>
+            <h1 class="cc-page-title mt-2 mb-2">My Complaints</h1>
+            <p class="cc-page-subtitle mb-0">
+              Monitor the issues you have reported, inspect details, or cancel pending complaints.
+            </p>
+          </div>
+          <a href="report-issue.html" class="btn btn-primary cc-btn-primary align-self-start align-self-md-center">
+            <i class="bi bi-plus-circle-fill me-1" aria-hidden="true"></i>Report New Issue
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-section">
+      <div class="container">
+        <div id="myComplaintsAlert" aria-live="polite"></div>
+
+        <!-- Mini Summary Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="cc-stat-card p-3">
+              <div class="small text-secondary fw-medium">Total Submitted</div>
+              <div class="h4 fw-bold mb-0 mt-1" id="myStatTotal">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="cc-stat-card p-3">
+              <div class="small text-secondary fw-medium">Pending</div>
+              <div class="h4 fw-bold mb-0 mt-1 text-warning" id="myStatPending">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="cc-stat-card p-3">
+              <div class="small text-secondary fw-medium">In Progress</div>
+              <div class="h4 fw-bold mb-0 mt-1 text-primary-blue" id="myStatProgress">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="cc-stat-card p-3">
+              <div class="small text-secondary fw-medium">Resolved</div>
+              <div class="h4 fw-bold mb-0 mt-1 text-secondary-green" id="myStatResolved">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search, Filter & Sort Toolbar -->
+        <div class="cc-filter-bar mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-3">
+              <label for="mySearchInput" class="form-label cc-form-label small">Search by Title or ID</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary" aria-hidden="true"></i></span>
+                <input
+                  type="search"
+                  class="form-control"
+                  id="mySearchInput"
+                  placeholder="e.g., pothole or CC-2026-1042"
+                />
+              </div>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-3">
+              <label for="myCategoryFilter" class="form-label cc-form-label small">Category</label>
+              <select class="form-select" id="myCategoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Road">Road</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water">Water</option>
+                <option value="Streetlight">Streetlight</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Public Safety">Public Safety</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="myStatusFilter" class="form-label cc-form-label small">Status</label>
+              <select class="form-select" id="myStatusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="mySortSelect" class="form-label cc-form-label small">Sort By</label>
+              <select class="form-select" id="mySortSelect">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2 d-grid">
+              <button type="button" class="btn btn-outline-secondary" id="myResetFiltersBtn" title="Reset filters">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaints List Grid -->
+        <div class="row g-4" id="myComplaintsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complaint Details Modal -->
+  <div class="modal fade" id="complaintDetailsModal" tabindex="-1" aria-labelledby="complaintDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <span class="small text-secondary fw-semibold" id="modalComplaintId">#CC-2026-0000</span>
+            <h2 class="modal-title h5 fw-bold mt-1" id="complaintDetailsModalLabel">Complaint Details</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="complaintDetailsModalBody"></div>
+        <div class="modal-footer border-top">
+          <a href="track-issue.html" class="btn btn-primary cc-btn-primary" id="modalTrackBtn">
+            <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>View Progress Timeline
+          </a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal fade" id="cancelConfirmModal" tabindex="-1" aria-labelledby="cancelConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h5 fw-bold text-danger" id="cancelConfirmModalLabel">
+            <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>Cancel Complaint
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">
+            Are you sure you want to cancel complaint <strong id="cancelTargetId"></strong>?
+          </p>
+          <p class="small text-secondary mb-0">
+            This action removes your pending report permanently and cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep Complaint</button>
+          <button type="button" class="btn btn-danger" id="confirmCancelBtn">Yes, Cancel Complaint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="cc-footer pt-4 pb-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 cc-footer-bottom">
+        <p class="mb-0">&copy; 2026 CityCare Smart City Platform. All rights reserved.</p>
+        <p class="mb-0">"Your City, Your Voice, Our Responsibility."</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/complaints.js"></script>
+</body>
+</html>

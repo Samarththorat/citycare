@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CityCare - Smart City Issue Reporting Platform. Report local problems, track progress, and build a cleaner, safer, and smarter city." />
+  <title>CityCare | Smart City Issue Reporting Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== A. NAVIGATION BAR ==================== -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom cc-navbar" aria-label="Main navigation">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 cc-brand" href="index.html">
+          <span class="cc-brand-icon d-inline-flex align-items-center justify-content-center">
+            <i class="bi bi-buildings-fill" aria-hidden="true"></i>
+          </span>
+          <span class="cc-brand-text">
+            City<span class="text-primary-blue">Care</span>
+          </span>
+        </a>
+
+        <!-- Mobile Toggler -->
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links & Auth Buttons -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="community.html">Community Issues</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="report-issue.html">Report an Issue</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="track-issue.html">Track Complaint</a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
+            <a href="login.html" class="btn btn-outline-primary cc-btn-outline px-3">
+              <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Login
+            </a>
+            <a href="register.html" class="btn btn-primary cc-btn-primary px-3">
+              <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Register
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== B. HERO SECTION ==================== -->
+    <section class="cc-hero d-flex align-items-center" aria-label="Hero banner">
+      <div class="cc-hero-overlay" aria-hidden="true"></div>
+      <div class="container position-relative z-1 py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-8 col-xl-7">
+            <!-- Trust Indicator -->
+            <div class="cc-trust-badge d-inline-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-patch-check-fill text-secondary-green" aria-hidden="true"></i>
+              <span>Building Better Communities Together</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="cc-hero-title text-white mb-3">
+              Let's Make Our City Better Together.
+            </h1>
+
+            <!-- Description -->
+            <p class="cc-hero-subtitle mb-4">
+              Your voice can make a difference. Report local problems, track their progress and work together to build a cleaner, safer and smarter city.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="report-issue.html" class="btn btn-primary cc-btn-primary btn-lg px-4 py-3">
+                <i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>Report an Issue
+              </a>
+              <a href="community.html" class="btn btn-light cc-btn-hero-secondary btn-lg px-4 py-3">
+                <i class="bi bi-compass me-2" aria-hidden="true"></i>Explore Community
+              </a>
+            </div>
+
+            <!-- Tagline Note -->
+            <p class="cc-hero-tagline mb-0">
+              <i class="bi bi-geo-alt-fill me-1 text-secondary-green" aria-hidden="true"></i>
+              "Your City, Your Voice, Our Responsibility."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== C. STATISTICS SECTION ==================== -->
+    <section class="cc-stats-section py-5" aria-label="Platform statistics">
+      <div class="container">
+        <div class="row g-4 cc-stats-grid">
+          <!-- Stat 1: Total Issues Reported -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="cc-stat-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cc-stat-icon cc-icon-blue">
+                  <i class="bi bi-clipboard-data-fill" aria-hidden="true"></i>
+                </span>
+                <span class="cc-stat-pill cc-pill-blue">All Time</span>
+              </div>
+              <h2 class="cc-stat-number mb-1">
+                <span class="counter" data-target="2845">2,845</span>+
+              </h2>
+              <p class="cc-stat-label mb-0">Total Issues Reported</p>
+            </article>
+          </div>
+
+          <!-- Stat 2: Issues Resolved -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="cc-stat-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cc-stat-icon cc-icon-green">
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                </span>
+                <span class="cc-stat-pill cc-pill-green">81% Rate</span>
+              </div>
+              <h2 class="cc-stat-number mb-1">
+                <span class="counter" data-target="2310">2,310</span>+
+              </h2>
+              <p class="cc-stat-label mb-0">Issues Resolved</p>
+            </article>
+          </div>
+
+          <!-- Stat 3: Issues In Progress -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="cc-stat-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cc-stat-icon cc-icon-amber">
+                  <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                </span>
+                <span class="cc-stat-pill cc-pill-amber">Active</span>
+              </div>
+              <h2 class="cc-stat-number mb-1">
+                <span class="counter" data-target="412">412</span>
+              </h2>
+              <p class="cc-stat-label mb-0">Issues In Progress</p>
+            </article>
+          </div>
+
+          <!-- Stat 4: Active Citizens -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="cc-stat-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cc-stat-icon cc-icon-blue">
+                  <i class="bi bi-people-fill" aria-hidden="true"></i>
+                </span>
+                <span class="cc-stat-pill cc-pill-green">Growing</span>
+              </div>
+              <h2 class="cc-stat-number mb-1">
+                <span class="counter" data-target="1920">1,920</span>+
+              </h2>
+              <p class="cc-stat-label mb-0">Active Citizens</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== D. HOW IT WORKS SECTION ==================== -->
+    <section id="how-it-works" class="cc-section bg-white border-top border-bottom">
+      <div class="container">
+        <div class="text-center cc-section-header mx-auto mb-5">
+          <span class="cc-section-eyebrow">Simple 4-Step Process</span>
+          <h2 class="cc-section-title mt-2 mb-3">How CityCare Works</h2>
+          <p class="cc-section-subtitle mb-0">
+            From spotting an issue on your street to watching it get fixed, CityCare keeps every step clear and accountable.
+          </p>
+        </div>
+
+        <div class="row g-4 position-relative cc-steps-wrapper">
+          <!-- Step 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-step-card h-100 text-center">
+              <div class="cc-step-number">01</div>
+              <div class="cc-step-icon mx-auto mb-3">
+                <i class="bi bi-camera-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Report an Issue</h3>
+              <p class="cc-card-text mb-0">
+                Citizens submit details about local problems.
+              </p>
+            </article>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-step-card h-100 text-center">
+              <div class="cc-step-number">02</div>
+              <div class="cc-step-icon mx-auto mb-3">
+                <i class="bi bi-search" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Authorities Review</h3>
+              <p class="cc-card-text mb-0">
+                Reported issues are reviewed.
+              </p>
+            </article>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-step-card h-100 text-center">
+              <div class="cc-step-number">03</div>
+              <div class="cc-step-icon mx-auto mb-3">
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Track Progress</h3>
+              <p class="cc-card-text mb-0">
+                Citizens can monitor complaint status.
+              </p>
+            </article>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-step-card h-100 text-center">
+              <div class="cc-step-number cc-step-number-green">04</div>
+              <div class="cc-step-icon cc-step-icon-green mx-auto mb-3">
+                <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Problem Resolved</h3>
+              <p class="cc-card-text mb-0">
+                Authorities update the resolution status.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== E. ISSUE CATEGORIES SECTION ==================== -->
+    <section id="categories" class="cc-section">
+      <div class="container">
+        <div class="text-center cc-section-header mx-auto mb-5">
+          <span class="cc-section-eyebrow">Civic Categories</span>
+          <h2 class="cc-section-title mt-2 mb-3">What Can You Report?</h2>
+          <p class="cc-section-subtitle mb-0">
+            Select an issue category below to quickly start reporting a neighborhood concern to the right municipal team.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Category 1: Road Damage -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Road Damage" tabindex="0">
+              <div class="cc-category-icon mb-3">
+                <i class="bi bi-cone-striped" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Road Damage</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Report potholes, cracked asphalt, uneven pavements, and damaged pedestrian crossings.
+              </p>
+              <div>
+                <a href="report-issue.html?category=road-damage" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 2: Garbage Problems -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Garbage Problems" tabindex="0">
+              <div class="cc-category-icon cc-category-icon-green mb-3">
+                <i class="bi bi-trash3-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Garbage Problems</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Flag overflowing public bins, missed waste pickups, and uncollected street litter.
+              </p>
+              <div>
+                <a href="report-issue.html?category=garbage" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 3: Water Leakage -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Water Leakage" tabindex="0">
+              <div class="cc-category-icon mb-3">
+                <i class="bi bi-droplet-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Water Leakage</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Alert water utilities about burst pipes, leaking street valves, and continuous water wastage.
+              </p>
+              <div>
+                <a href="report-issue.html?category=water-leakage" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 4: Streetlight Issues -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Streetlight Issues" tabindex="0">
+              <div class="cc-category-icon cc-category-icon-green mb-3">
+                <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Streetlight Issues</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Report dark street segments, flickering lamps, and damaged streetlight poles.
+              </p>
+              <div>
+                <a href="report-issue.html?category=streetlight" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 5: Drainage Problems -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Drainage Problems" tabindex="0">
+              <div class="cc-category-icon mb-3">
+                <i class="bi bi-water" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Drainage Problems</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Notify maintenance teams of clogged storm drains, standing rainwater, and blocked gutters.
+              </p>
+              <div>
+                <a href="report-issue.html?category=drainage" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 6: Public Safety -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cc-category-card h-100 d-flex flex-column" data-category="Public Safety" tabindex="0">
+              <div class="cc-category-icon cc-category-icon-green mb-3">
+                <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Public Safety</h3>
+              <p class="cc-card-text flex-grow-1 mb-4">
+                Highlight broken signage, damaged guardrails, exposed cables, and hazardous public spaces.
+              </p>
+              <div>
+                <a href="report-issue.html?category=public-safety" class="btn btn-outline-primary cc-btn-category">
+                  Report Now <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F. RECENT COMMUNITY ISSUES ==================== -->
+    <section id="recent-issues" class="cc-section bg-white border-top border-bottom">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+          <div>
+            <span class="cc-section-eyebrow">Live Neighborhood Feed</span>
+            <h2 class="cc-section-title mt-2 mb-2">Recent Issues in Your Community</h2>
+            <p class="cc-section-subtitle mb-0">
+              See what residents are reporting right now and follow real-time progress across city wards.
+            </p>
+          </div>
+          <a href="community.html" class="btn btn-outline-primary cc-btn-outline align-self-start align-self-md-end">
+            View All Issues <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="row g-4">
+          <!-- Issue Card 1: Pending -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <article class="cc-issue-card h-100 d-flex flex-column">
+              <div class="cc-issue-img-wrap">
+                <img
+                  src="assets/images/issue-pothole.jpg"
+                  alt="Large pothole on Oakridge Avenue asphalt road"
+                  class="cc-issue-img"
+                  loading="lazy"
+                />
+                <span class="cc-status-badge cc-badge-pending">Pending</span>
+              </div>
+              <div class="cc-issue-body d-flex flex-column flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="cc-issue-category">Road Damage</span>
+                  <span class="cc-issue-id">#CC-2026-1042</span>
+                </div>
+                <h3 class="cc-issue-title mb-3">Deep Pothole Near Crosswalk</h3>
+                <ul class="cc-issue-meta list-unstyled mb-4">
+                  <li class="mb-1">
+                    <i class="bi bi-geo-alt text-primary-blue me-2" aria-hidden="true"></i>Oakridge Ave &amp; 4th St
+                  </li>
+                  <li>
+                    <i class="bi bi-calendar3 text-primary-blue me-2" aria-hidden="true"></i>Dec 01, 2026
+                  </li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="track-issue.html?id=CC-2026-1042" class="btn btn-outline-primary w-100 cc-btn-details">
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Issue Card 2: Under Review -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <article class="cc-issue-card h-100 d-flex flex-column">
+              <div class="cc-issue-img-wrap">
+                <img
+                  src="assets/images/issue-garbage.jpg"
+                  alt="Overflowing public garbage bins beside sidewalk"
+                  class="cc-issue-img"
+                  loading="lazy"
+                />
+                <span class="cc-status-badge cc-badge-review">Under Review</span>
+              </div>
+              <div class="cc-issue-body d-flex flex-column flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="cc-issue-category">Garbage Problems</span>
+                  <span class="cc-issue-id">#CC-2026-1045</span>
+                </div>
+                <h3 class="cc-issue-title mb-3">Overflowing Market Sidewalk Bins</h3>
+                <ul class="cc-issue-meta list-unstyled mb-4">
+                  <li class="mb-1">
+                    <i class="bi bi-geo-alt text-primary-blue me-2" aria-hidden="true"></i>Central Plaza Market
+                  </li>
+                  <li>
+                    <i class="bi bi-calendar3 text-primary-blue me-2" aria-hidden="true"></i>Nov 30, 2026
+                  </li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="track-issue.html?id=CC-2026-1045" class="btn btn-outline-primary w-100 cc-btn-details">
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Issue Card 3: In Progress -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <article class="cc-issue-card h-100 d-flex flex-column">
+              <div class="cc-issue-img-wrap">
+                <img
+                  src="assets/images/issue-water.jpg"
+                  alt="Water leaking onto paved road from curb pipe"
+                  class="cc-issue-img"
+                  loading="lazy"
+                />
+                <span class="cc-status-badge cc-badge-progress">In Progress</span>
+              </div>
+              <div class="cc-issue-body d-flex flex-column flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="cc-issue-category">Water Leakage</span>
+                  <span class="cc-issue-id">#CC-2026-1048</span>
+                </div>
+                <h3 class="cc-issue-title mb-3">Main Pipe Leak Along Curb</h3>
+                <ul class="cc-issue-meta list-unstyled mb-4">
+                  <li class="mb-1">
+                    <i class="bi bi-geo-alt text-primary-blue me-2" aria-hidden="true"></i>Maple Grove Sector 7
+                  </li>
+                  <li>
+                    <i class="bi bi-calendar3 text-primary-blue me-2" aria-hidden="true"></i>Nov 29, 2026
+                  </li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="track-issue.html?id=CC-2026-1048" class="btn btn-outline-primary w-100 cc-btn-details">
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Issue Card 4: Resolved -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <article class="cc-issue-card h-100 d-flex flex-column">
+              <div class="cc-issue-img-wrap">
+                <img
+                  src="assets/images/issue-streetlight.jpg"
+                  alt="Unlit city streetlight pole on residential avenue at dusk"
+                  class="cc-issue-img"
+                  loading="lazy"
+                />
+                <span class="cc-status-badge cc-badge-resolved">Resolved</span>
+              </div>
+              <div class="cc-issue-body d-flex flex-column flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="cc-issue-category">Streetlight Issues</span>
+                  <span class="cc-issue-id">#CC-2026-1039</span>
+                </div>
+                <h3 class="cc-issue-title mb-3">Streetlamp Outage Near Park</h3>
+                <ul class="cc-issue-meta list-unstyled mb-4">
+                  <li class="mb-1">
+                    <i class="bi bi-geo-alt text-primary-blue me-2" aria-hidden="true"></i>Lakeside Boulevard
+                  </li>
+                  <li>
+                    <i class="bi bi-calendar3 text-primary-blue me-2" aria-hidden="true"></i>Nov 27, 2026
+                  </li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="track-issue.html?id=CC-2026-1039" class="btn btn-outline-primary w-100 cc-btn-details">
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== G. WHY CHOOSE CITYCARE ==================== -->
+    <section id="why-citycare" class="cc-section">
+      <div class="container">
+        <div class="text-center cc-section-header mx-auto mb-5">
+          <span class="cc-section-eyebrow">Built For Modern Cities</span>
+          <h2 class="cc-section-title mt-2 mb-3">Why Choose CityCare?</h2>
+          <p class="cc-section-subtitle mb-0">
+            Designed to bridge the gap between residents and local authorities with clarity, speed, and accountability.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-feature-card h-100">
+              <div class="cc-feature-icon mb-3">
+                <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Easy Issue Reporting</h3>
+              <p class="cc-card-text mb-0">
+                Submit a detailed civic complaint with photos and location in under a minute from any device.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-feature-card h-100">
+              <div class="cc-feature-icon cc-feature-icon-green mb-3">
+                <i class="bi bi-eye-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Transparent Tracking</h3>
+              <p class="cc-card-text mb-0">
+                Follow every complaint from submission and review through active repair to final resolution.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-feature-card h-100">
+              <div class="cc-feature-icon mb-3">
+                <i class="bi bi-people-fill" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Community Participation</h3>
+              <p class="cc-card-text mb-0">
+                Empower neighbors to highlight shared local concerns and support faster municipal action.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="cc-feature-card h-100">
+              <div class="cc-feature-icon cc-feature-icon-green mb-3">
+                <i class="bi bi-building-check" aria-hidden="true"></i>
+              </div>
+              <h3 class="cc-card-title mb-2">Better City Management</h3>
+              <p class="cc-card-text mb-0">
+                Structured issue categories help city teams prioritize maintenance and allocate resources effectively.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== H. CALL TO ACTION SECTION ==================== -->
+    <section class="cc-cta-section py-5" aria-label="Call to action">
+      <div class="container py-lg-3">
+        <div class="cc-cta-box text-center text-white">
+          <span class="cc-cta-badge d-inline-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-stars" aria-hidden="true"></i>
+            Make an Impact Today
+          </span>
+          <h2 class="cc-cta-title mb-3">Your City Deserves Better. Start Today!</h2>
+          <p class="cc-cta-text mx-auto mb-4">
+            One small report can create a big difference in your community.
+          </p>
+          <a href="report-issue.html" class="btn btn-light cc-btn-cta btn-lg px-4 py-3">
+            <i class="bi bi-plus-circle-fill me-2" aria-hidden="true"></i>Report Your First Issue
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== I. FOOTER ==================== -->
+  <footer class="cc-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom cc-footer-divider">
+        <!-- Brand Column -->
+        <div class="col-12 col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 cc-brand mb-3 text-decoration-none" href="index.html">
+            <span class="cc-brand-icon d-inline-flex align-items-center justify-content-center">
+              <i class="bi bi-buildings-fill" aria-hidden="true"></i>
+            </span>
+            <span class="cc-brand-text text-white">
+              City<span class="cc-brand-accent">Care</span>
+            </span>
+          </a>
+          <p class="cc-footer-text mb-3">
+            CityCare is a smart civic technology platform empowering citizens to report urban issues, collaborate with neighbors, and monitor municipal resolutions.
+          </p>
+          <p class="cc-footer-tagline mb-0">
+            "Your City, Your Voice, Our Responsibility."
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="cc-footer-heading mb-3">Quick Links</h3>
+          <ul class="list-unstyled cc-footer-links mb-0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="community.html">Community Issues</a></li>
+            <li><a href="report-issue.html">Report an Issue</a></li>
+            <li><a href="track-issue.html">Track Complaint</a></li>
+            <li><a href="complaints.html">All Complaints</a></li>
+          </ul>
+        </div>
+
+        <!-- Important Pages -->
+        <div class="col-6 col-md-4 col-lg-3">
+          <h3 class="cc-footer-heading mb-3">Important Pages</h3>
+          <ul class="list-unstyled cc-footer-links mb-0">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="profile.html">Citizen Profile</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+            <li><a href="#how-it-works">How CityCare Works</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="col-12 col-md-4 col-lg-3">
+          <h3 class="cc-footer-heading mb-3">Contact Us</h3>
+          <ul class="list-unstyled cc-footer-contact mb-3">
+            <li class="mb-2">
+              <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>
+              <a href="mailto:support@citycare.org">support@citycare.org</a>
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>
+              <span>+1 (555) 234-5678</span>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
+              <span>200 Civic Center Plaza, Suite 400</span>
+            </li>
+          </ul>
+
+          <div id="footer-social" class="d-flex gap-2" aria-label="Social media links">
+            <a href="#footer-social" class="cc-social-link" aria-label="CityCare on X">
+              <i class="bi bi-twitter-x" aria-hidden="true"></i>
+            </a>
+            <a href="#footer-social" class="cc-social-link" aria-label="CityCare on Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#footer-social" class="cc-social-link" aria-label="CityCare on Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#footer-social" class="cc-social-link" aria-label="CityCare on LinkedIn">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 pt-4 cc-footer-bottom">
+        <p class="mb-0">&copy; 2026 CityCare Smart City Platform. All rights reserved.</p>
+        <p class="mb-0">Built for cleaner, safer, and smarter neighborhoods.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    id="backToTopBtn"
+    class="btn btn-primary cc-back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
